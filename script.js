@@ -1,5 +1,5 @@
 // Paste the two public URLs here; every prototype and case-study link on the page updates.
-const LINKS = { figma: '', behance: '' };
+const LINKS = { figma: 'https://www.figma.com/proto/1a8jXkhGYoBfuAB9cUsvlf/SaveCue?node-id=58-477&p=f&t=l6f5VS3Iqh9mIGyT-1&scaling=scale-down&content-scaling=fixed&page-id=10%3A161&starting-point-node-id=58%3A477', behance: 'https://www.behance.net/gallery/259013565/SaveCue' };
 document.querySelectorAll('[data-link]').forEach((a) => { const u = LINKS[a.dataset.link]; if (u) { a.href = u; a.target = '_blank'; a.rel = 'noopener'; } });
 if (LINKS.figma && LINKS.behance) document.querySelectorAll('[data-pending]').forEach((n) => n.remove());
 
