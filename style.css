@@ -1,7 +1,8 @@
-/* Hallmark · shape: Library Stage (the banner's split hero, then an indigo panel, a switcher and a navy status band) · genre: playful · theme: custom · job: try · idea: "The page reads like the app's own library: white saved-item cards, the real screens and one reminder card on a lavender ground, with indigo only where the banner uses it" · vibe: "bright, tidy, friendly, indigo-led, product-first"
- * paper: oklch(97.4% 0.012 276) · accent: oklch(51.1% 0.230 277) · display: Inter Tight (the tighter cut of the banner's Inter) · body: Inter (the banner's own face, kept by request) · hero: the banner split, one-colour headline on the left, two real screens and floating cards on the right · nav: one white bar with the logo, an In design tag, the language switch and one action · footer: light and short, logo and links on one row · imagery: the product, real screenshots and built cards · signature: the reminder card from the banner, Bạn còn 12 nội dung chưa xem
+/* Hallmark · shape: Library Stage (the banner's split hero, then an indigo panel, a switcher and a navy status band) · genre: playful · theme: custom · job: download · idea: "The page reads like the app's own library: white saved-item cards, the real screens and one reminder card on a lavender ground, with indigo only where the banner uses it" · vibe: "bright, tidy, friendly, indigo-led, product-first"
+ * paper: oklch(97.4% 0.012 276) · accent: oklch(51.1% 0.230 277) · display: Inter Tight (the tighter cut of the banner's Inter) · body: Inter (the banner's own face, kept by request) · hero: the banner split, one-colour headline on the left, two real screens and floating cards on the right · nav: one white bar with the logo, the language switch and one action · footer: light and short, logo and links on one row · imagery: the product, screenshots of the released app and two built cards · signature: the reminder card over the real library
  * axes: light/grotesk-heavy/chromatic-indigo · posture: committed · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: S, the slogan is the brand's fixed two fragments so the headline cannot change shape; the real screens and the rebuilt reminder cards carry the signature instead */
+/* Hallmark · dropped #status, #try · the menu now leads to the install steps, and the buttons link straight to the download, Figma and Behance */
 /* Hallmark · dismissed 58 · every line of copy exists once in Vietnamese and once in English, so the static word and hero counts are doubled and one language shows at a time */
 /* Hallmark · dismissed 49 · the three switcher labels are two or three words in each language and only look long because both languages are counted together */
 :root {
@@ -28,6 +29,7 @@
 }
 *, *::before, *::after { box-sizing: border-box; }
 html, body { overflow-x: clip; }
+html { color-scheme: light; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
 html { scrollbar-color: var(--color-muted) var(--color-paper); scroll-padding-top: var(--space-3xl); }
 body { margin: 0; background: var(--color-paper); color: var(--color-ink); font-family: var(--font-body); font-size: var(--text-md); line-height: 1.55; -webkit-font-smoothing: antialiased; caret-color: var(--color-accent); }
 ::selection { background: color-mix(in oklab, var(--color-accent) 22%, transparent); color: var(--color-ink); }
@@ -91,8 +93,6 @@ html[data-lang="en"] [lang="vi"] { display: none !important; }
 .actions { display: flex; flex-wrap: wrap; gap: var(--space-md); }
 .link { color: var(--color-accent); font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; }
 .link:hover { color: var(--color-accent-2); }
-.tag { display: inline-flex; align-items: center; min-height: 28px; padding: 0 var(--space-sm); border-radius: var(--radius-pill); background: var(--color-paper-2); color: var(--color-accent); font-size: var(--text-sm); font-weight: 600; white-space: nowrap; }
-.tag.tag--hero { display: none; }
 
 /* nav */
 .nav-wrap { padding-top: var(--space-lg); }
@@ -112,7 +112,6 @@ html[data-lang="en"] [lang="vi"] { display: none !important; }
 .float__txt { display: grid; gap: var(--space-3xs); min-width: 0; }
 .float__t { color: var(--color-ink); font-size: var(--text-md); font-weight: 600; line-height: 1.25; }
 .float__s { color: var(--color-muted); font-size: var(--text-sm); line-height: 1.3; }
-.float--shift { margin-left: var(--space-2xl); }
 
 /* phones, built from the real screenshots */
 .phone { overflow: hidden; border: 8px solid var(--color-ink); border-radius: 40px; background: var(--color-paper-3); box-shadow: var(--shadow-phone); }
@@ -133,9 +132,10 @@ html[data-lang="en"] .hero h1 { font-size: clamp(2.25rem, 4vw, 3.5rem); }
 .phone--front { left: 0; top: 0; width: 57%; z-index: 2; }
 .phone--back { right: 0; top: 11%; width: 53%; rotate: 3deg; z-index: 1; }
 .stage .float { position: absolute; z-index: 3; }
-.float--a { left: -20%; top: 3%; --r: -4deg; }
 .float--b { left: -20%; bottom: 1%; --r: 2deg; }
 .float--c { right: -6%; top: 0; --r: 3deg; }
+
+.hero__note { font-size: var(--text-md); }
 
 /* sections */
 .sec { padding-block: var(--section-gap-s); }
@@ -176,9 +176,6 @@ html[data-lang="en"] .hero h1 { font-size: clamp(2.25rem, 4vw, 3.5rem); }
 .moment__panel { padding: var(--space-2xs) var(--space-lg) var(--space-lg) calc(var(--space-md) + 44px + var(--space-md)); }
 .feat__stage { grid-column: 8 / -1; display: grid; justify-items: center; align-content: center; gap: var(--space-xl); min-width: 0; min-height: 36rem; }
 .screen { display: grid; gap: var(--space-md); justify-items: center; width: 100%; }
-.screen--cards { justify-items: start; padding-inline: var(--space-sm); }
-.screen--cards .float { width: min(100%, 22rem); }
-.suggest { display: flex; align-items: center; gap: var(--space-sm); width: 100%; padding: var(--space-sm) var(--space-md) var(--space-sm) var(--space-sm); border-radius: var(--radius-card); background: var(--color-paper-2); }
 
 /* value proposition */
 .diff__head { margin-bottom: var(--space-xl); }
@@ -208,6 +205,17 @@ html[data-lang="en"] .hero h1 { font-size: clamp(2.25rem, 4vw, 3.5rem); }
 .state--off { background: color-mix(in oklab, var(--color-accent-ink) 16%, transparent); color: var(--color-on-ink); }
 .band :focus-visible { outline-color: var(--color-accent-ink); }
 
+/* install */
+.install { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); row-gap: var(--space-xl); align-items: start; }
+.install__text { grid-column: 1 / 6; display: grid; gap: var(--space-lg); justify-items: start; }
+.install__more { font-size: var(--text-md); }
+.steps { grid-column: 7 / -1; display: grid; margin: 0; padding: var(--space-md) var(--space-xl); border-radius: var(--radius-panel); background: var(--color-paper-3); box-shadow: var(--shadow-card); list-style: none; counter-reset: step; }
+.steps li { display: grid; grid-template-columns: var(--space-xl) minmax(0, 1fr); row-gap: var(--space-2xs); padding-block: var(--space-lg); border-top: 1px solid var(--color-rule); counter-increment: step; }
+.steps li:first-child { border-top: 0; }
+.steps li::before { content: counter(step); grid-row: span 2; color: var(--color-accent); font-size: var(--text-lg); font-weight: 600; line-height: 1.25; font-variant-numeric: tabular-nums; }
+.steps h3 { font-size: var(--text-lg); }
+.steps p { grid-column: 2; }
+
 /* links to the case study and the prototype */
 .try__head { display: grid; gap: var(--space-md); margin-bottom: var(--space-xl); }
 .try__head h2 { max-width: 20ch; }
@@ -216,8 +224,8 @@ html[data-lang="en"] .hero h1 { font-size: clamp(2.25rem, 4vw, 3.5rem); }
 .tile h3 { font-size: var(--text-2xl); }
 .tile p { max-width: 34ch; }
 .tile .btn { margin-top: var(--space-sm); }
-.pending { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-lg); font-size: var(--text-sm); }
-.fill { padding: var(--space-3xs) var(--space-sm); border: 1px dashed var(--color-muted); border-radius: var(--radius-ctl); color: var(--color-muted); font-size: var(--text-sm); }
+
+.feedback { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-md) var(--space-lg); margin-top: var(--space-xl); padding-top: var(--space-xl); border-top: 1px solid var(--color-rule); }
 
 /* footer */
 .foot { padding-block: var(--space-2xl); background: var(--color-paper-3); }
@@ -229,24 +237,21 @@ html[data-lang="en"] .hero h1 { font-size: clamp(2.25rem, 4vw, 3.5rem); }
 
 /* responsive */
 @media (max-width: 80rem) {
-  .hero__text { grid-column: 1 / -1; }
-  .stage { grid-column: 1 / -1; justify-self: center; max-width: 27rem; }
-  .float--a { left: -6%; }
   .float--b { left: -6%; }
   .float--c { right: -2%; }
   .panel { padding: var(--space-xl); }
 }
+@media (max-width: 68rem) {
+  .hero__text { grid-column: 1 / -1; }
+  .stage { grid-column: 1 / -1; justify-self: center; max-width: 27rem; }
+}
 @media (max-width: 60rem) {
-  .split__text, .split__vis, .panel__head, .panel__list, .feat__text, .feat__stage, .band__text, .stat { grid-column: 1 / -1; }
+  .split__text, .split__vis, .panel__head, .panel__list, .feat__text, .feat__stage, .band__text, .stat, .install__text, .steps { grid-column: 1 / -1; }
   .feat__stage { min-height: 0; }
   .tiles { grid-template-columns: minmax(0, 1fr); }
   .nav__links { display: none; }
   .lang { margin-left: auto; }
   .cmp { padding: var(--space-lg); }
-}
-@media (max-width: 30rem) {
-  .nav .tag { display: none; }
-  .tag.tag--hero { display: inline-flex; }
 }
 @media (max-width: 40rem) {
   .nav { gap: var(--space-sm); padding-left: var(--space-md); }
@@ -256,7 +261,7 @@ html[data-lang="en"] .hero h1 { font-size: clamp(2.25rem, 4vw, 3.5rem); }
   .logo { width: 24px; height: 28px; }
   .actions .btn { width: 100%; }
   .stage { max-width: 22rem; }
-  .float--a, .float--b { left: 0; }
+  .float--b { left: 0; }
   .float--c { right: 0; }
   .stage .float { padding: var(--space-xs) var(--space-md) var(--space-xs) var(--space-xs); gap: var(--space-xs); }
   .stage .coin { width: 36px; height: 36px; }
@@ -267,14 +272,15 @@ html[data-lang="en"] .hero h1 { font-size: clamp(2.25rem, 4vw, 3.5rem); }
   .panel__list li { padding-block: var(--space-md); }
   .moment button { font-size: var(--text-lg); }
   .moment__panel { padding: 0 var(--space-md) var(--space-md) var(--space-md); }
-  .float--shift { margin-left: var(--space-lg); }
   .cmp thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .cmp tr, .cmp th, .cmp td { display: block; width: auto; }
   .cmp tbody tr { padding-block: var(--space-md); }
   .cmp tbody th, .cmp tbody td { padding: var(--space-2xs) 0; }
-  .cmp tbody th { width: auto; }
+  .cmp tbody th, .cmp tbody td { width: auto; }
   .cmp td::before { content: attr(data-label-vi); display: block; color: var(--color-muted); font-size: var(--text-sm); font-weight: 400; }
   html[data-lang="en"] .cmp td::before { content: attr(data-label-en); }
+  .steps { padding: var(--space-xs) var(--space-lg); }
+  .install__text .btn, .feedback .btn { width: 100%; }
   .tile { padding: var(--space-lg); }
   .tile .btn { width: 100%; }
   .stat { padding: 0 var(--space-md); }
